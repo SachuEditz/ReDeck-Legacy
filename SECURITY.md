@@ -1,0 +1,8 @@
+# 4.3 pairing test security boundaries
+The main API still requires a random 128-bit credential for every action, protected by Windows DPAPI and stored by the native app in Keychain. The only exception is POST /api/pair/claim, which can issue the credential only after matching an explicitly opened, short-lived pairing window. Start and cancel require the existing API credential. Pairing uses strong randomness, monotonic expiry, a global five-attempt cap per window and lock-protected one-use consumption. A short code submitted to a normal PC action is not accepted. There is no generated credential in source. Pairing and request secrets are not logged.
+
+This mechanism assumes the already trusted SSH connection, PC and jailbroken iPod. It is not TLS, mutual authentication or a proof of possession of a device key. Same-account malware, a malicious local listener, compromised SSH endpoints, eavesdroppers on local loopback, or a stolen code during the short window may still be risks; attackers may exhaust the attempts and require a fresh user-initiated window. The code is short-lived but not a substitute for full authentication. Keep all ports loopback-only. Do not expose them to the LAN or internet.
+
+Public release still requires security review and validation of legacy SSH forwarding permissions, credential revocation, proper onboarding, connection/resource limits, authorization and error handling for all actions, private log review, dependency licensing and distribution rights. The standalone historical diagnostic modules are not the supported 4.3 runtime.
+
+Reference: NIST SP 800-63B https://pages.nist.gov/800-63-4/sp800-63b.html (general rationale for short-lived, limited-attempt one-time authentication secrets; no compliance claim).

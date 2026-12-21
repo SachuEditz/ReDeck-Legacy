@@ -1,0 +1,14 @@
+# Windows runtime dependencies; not a locked/reproduced environment.
+# Use the owner's known-working Python 3.14 environment for initial testing.
+pycaw
+comtypes
+psutil
+pywin32
+pywinauto
+obsws-python
+nvidia-ml-py
+winrt-Windows.Media.Control
+winrt-Windows.Storage.Streams
+winrt-Windows.Media
+winrt-Windows.Foundation
+winrt-Windows.Foundation.Collections

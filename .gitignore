@@ -1,0 +1,48 @@
+# Local secrets, pairing material and preferences
+**/*_local.json
+**/companion_settings.json
+**/ipod_rsa*
+**/authorized_keys
+**/known_hosts*
+**/pcdeck-spotify344.js
+*.pem
+*.key
+*.ppk
+.env
+.env.*
+*.log
+# Personal media
+**/Lyrics/
+*.lrc
+# Generated builds, local dependencies and archives
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+**/.theos/
+**/_internal/
+**/build/
+**/dist/
+**/*builds/
+*.ipa
+*.exe
+*.dll
+*.pyd
+*.dylib
+*.deb
+*.sdk/
+*.zip
+*.tar.gz
+*.spec
+*.bak
+*.backup
+.DS_Store
+Thumbs.db
+# 4.2 machine-bound pairing and separate settings
+*.dpapi
+**/companion_settings42.json
+**/pcdeck-spotify344.js.backup-*
+**/companion_settings43.json
+**/installer-builds/
+**/Private-builds/
+*.sha256

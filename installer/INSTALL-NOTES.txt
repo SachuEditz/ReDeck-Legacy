@@ -1,0 +1,19 @@
+ReDeck Legacy 4.3 - private installer test
+
+This installer copies the verified Windows companion and its _internal dependencies to your own Windows account. It does not install Apple USB drivers, SSH, the native iPod app, OBS or Spotify, and it does not access your private pairing keys or settings.
+
+Before installing:
+- Exit any PC Deck or ReDeck companion using its Exit button. Do not force-close another process.
+- Keep your existing working 4.2/4.3 source and portable build as a backup.
+- This build is unsigned and intended for the project owner's private test.
+
+After installing:
+- Start ReDeck Legacy 4.3 from the Start menu or desktop shortcut.
+- Enable the already configured automatic USB tunnel and click Start.
+- Your previously paired device should reconnect using the existing account's data. A fresh installation on another PC requires a separately verified device/SSH setup and six-digit pairing.
+
+The optional startup shortcut is off by default. It is unavailable if the older PCDeck Windows Run entry exists. That entry is deliberately left unchanged; if it starts an older companion at login, exit that companion before opening 4.3. Do not enable two companion startup entries. On a fresh profile, first configure and test the companion before enabling startup.
+
+Uninstall from Windows Settings or the Start menu uninstall entry. The installer removes installed program files and its shortcuts only. It preserves the account's shared PCDeck data, OBS settings, local lyrics and pairing credentials. The older portable installations remain untouched.
+
+The native iPod application and first-time USB/SSH onboarding are not included in this Windows installer. Distribution, dependency rights and security review remain pending.
