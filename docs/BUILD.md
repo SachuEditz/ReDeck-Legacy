@@ -1,15 +1,16 @@
-# 4.3 private build and test
+# 4.3.1 private build and test
 
-Keep 4.2 installed. 4.3 uses the same USB ports and mutex, so exit the old companion before launching the test EXE. Only one companion may run at once.
+Keep working 4.2/4.3 builds. 4.3.1 uses the same USB ports and mutex, so exit the old companion before launching the test EXE. Only one companion may run at once.
 
 ## Windows
 From PowerShell, in this package's windows directory:
 ```powershell
 py -m unittest discover -v
+py .\record_versions.py
 py .\build_pcdeck.py --project .
 ```
 
-Expect 62 tests, with one possible Windows symlink privilege skip. The builder creates ReDeck43-builds with the ReDeckLegacy43 executable and its _internal directory. Keep the two together. Use already verified Python packages. Existing OBS and Spotify config and SSH key are reused, but the 4.3 DPAPI token and companion settings are stored separately. Startup registration is disabled.
+Expect 69 Windows source tests, with one possible Windows symlink privilege skip. The builder creates ReDeck431-builds with the ReDeckLegacy43 executable and its _internal directory. Keep the two together. Use already verified Python packages. Existing OBS and Spotify config, SSH key, 4.3 DPAPI token and companion settings are reused. No native rebuild is needed for the Windows-only update. Startup registration is disabled.
 
 ## Native
 Transfer the ios directory into the existing Theos Ubuntu build environment. Build in a new local folder:

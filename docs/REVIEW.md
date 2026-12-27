@@ -20,3 +20,7 @@
 - [ ] Decide whether to publish an explicitly labeled public beta.
 
 Owner-tested personal use can continue. Public release remains a separate decision.
+
+## 4.3.1 test update — 22 December 2026
+
+The 4.3 milestone above is historical. Source checks for the new update: 69 Windows-side unit tests and seven synthetic installer tests passed in the review environment. Windows platform APIs in new rotation tests are mocked. Added connection worker limits, stricter query parsing, local app credential reset, optional OBS default-off for new profiles, restored installer tests and dependency inventory helper. No changes to the native app. Clean Windows installation, actual DPAPI behavior, reconnect and complete licensing review remain outstanding. See UPDATE_431.md.

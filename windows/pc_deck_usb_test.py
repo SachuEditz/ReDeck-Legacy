@@ -9,6 +9,7 @@ import socket
 import socketserver
 import struct
 import threading
+from redeck_limits import BoundedConnections
 
 MUX_ADDRESS = ('127.0.0.1', 27015)
 LOOPBACK = '127.0.0.1'
@@ -100,9 +101,15 @@ class SSHRelay(socketserver.BaseRequestHandler):
             print('USB SSH relay:', exc, flush=True)
 
 
-class Proxy(socketserver.ThreadingTCPServer):
+class Proxy(BoundedConnections, socketserver.ThreadingTCPServer):
+    max_connections = 8
     daemon_threads = True
     allow_reuse_address = False
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 class Proof(http.server.BaseHTTPRequestHandler):

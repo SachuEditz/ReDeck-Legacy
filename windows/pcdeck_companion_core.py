@@ -10,11 +10,11 @@ import sys
 import threading
 import time
 from http.client import HTTPConnection
-from redeck_auth import load_key
+from redeck_auth import load_key, rotate_key
 
 PORTS=(2222,18780)  # 18781 is optional; bridge handles its own bind failure
 PREFIX="@@PCDECK@@"
-VERSION="4.3-companion"
+VERSION="4.3.1-companion"
 
 def notice(path,q,result):
     """Report only acknowledged, read-back changes (no extra control writes)."""
@@ -218,6 +218,21 @@ class Supervisor:
             self.job.close();self.job=None
         self.stop_child(self.tunnel);self.tunnel=None;self.forwarded=False
         self.stop_child(self.backend);self.backend=None;self.ready=False
+    def reset_pairing(self):
+        # Do not issue the old key while rotating: stop and wait for our children.
+        self.running=False
+        try:
+            self.stop_pair()
+            if port_conflict():
+                raise ValueError("Control or relay port still occupied")
+            rotate_key()
+        except Exception:
+            self.status("Pairing reset failed · stopped")
+            self.emit("pair_reset", False)
+            return
+        self.status("Pairing reset · press Start to pair again")
+        self.emit("pair_reset", True)
+
     def drain(self):
         while True:
             try:line=self.backend_lines.get_nowait()
@@ -292,6 +307,7 @@ class Supervisor:
                         self.auth_blocked=False;self.backend_hold=False;self.backend_due=self.tunnel_due=time.monotonic()
                     elif cmd=="stop":
                         self.running=False;self.stop_pair();self.status("Stopped")
+                    elif cmd=="reset_pairing":self.reset_pairing()
                     elif cmd=="exit":break
                 except queue.Empty:pass
                 try:self.tick(time.monotonic())

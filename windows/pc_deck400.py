@@ -17,7 +17,7 @@ from redeck_auth import load_key
 from contextlib import nullcontext
 from pc_deck344 import Bridge, make_server, read_token, qget, API, foreground
 
-VERSION="4.3-companion"
+VERSION="4.3.1-companion"
 CONTROLS=API+"/controls"
 
 async def spotify_controls(method,q,manager_type,repeat_type):

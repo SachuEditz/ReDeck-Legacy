@@ -1,4 +1,5 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from redeck_limits import BoundedConnections
 from urllib.parse import urlparse, parse_qs
 import base64
 import ctypes
@@ -743,7 +744,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self._authorized():
             return
         try:
-            q = parse_qs(parsed.query, max_num_fields=32)
+            q = parse_qs(parsed.query, keep_blank_values=True, max_num_fields=32, strict_parsing=True)
             if any(len(v) != 1 for v in q.values()):
                 raise ValueError("Repeated request parameter")
             result = dispatch(method, parsed.path, q)
@@ -809,7 +810,8 @@ class Handler(BaseHTTPRequestHandler):
         pass  # Avoid request metadata and credential logging.
 
 
-class DeckServer(ThreadingHTTPServer):
+class DeckServer(BoundedConnections, ThreadingHTTPServer):
+    max_connections = 16
     # On Windows, SO_REUSEADDR lets a second server share a port with an old one,
     # and the old one keeps answering. Bind exclusively so a clash is an error.
     allow_reuse_address = False

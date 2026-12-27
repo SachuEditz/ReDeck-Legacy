@@ -203,12 +203,12 @@ class NativeWindows:
 class App:
     def __init__(self,root):
         self.root=root;self.events=queue.Queue();self.closing=False
-        d=load_settings();self.obs=tk.BooleanVar(value=d.get("obs_enabled",True));self.ipv6=tk.BooleanVar(value=d.get("obs_ipv6",True))
+        d=load_settings();self.obs=tk.BooleanVar(value=d.get("obs_enabled",False));self.ipv6=tk.BooleanVar(value=d.get("obs_ipv6",True))
         self.pwd=tk.StringVar(value=secret_load(d));self.remember=tk.BooleanVar(value=bool(d.get("obs_dpapi")))
         self.port=tk.StringVar(value=str(d.get("obs_port",4455)));self.auto=tk.BooleanVar(value=d.get("auto_tunnel",False))
         self.mode=tk.StringVar(value=d.get("notifications","All changes") if d.get("notifications") in ("All changes","Mute only","Off") else "All changes")
         self.status_text=tk.StringVar(value="Stopped");self.key_status=tk.StringVar(value="")
-        root.title("ReDeck Legacy · Windows companion");root.geometry("530x675");root.minsize(500,645);root.configure(bg="#101013")
+        root.title("ReDeck Legacy · Windows companion");root.geometry("530x710");root.minsize(500,680);root.configure(bg="#101013")
         try:root.iconbitmap(str(ICON))
         except Exception:pass
         st=ttk.Style(root);st.theme_use("clam");st.configure(".",background="#101013",foreground="#f4f4f5",fieldbackground="#1d1d22",font=("Segoe UI",10));st.configure("TButton",background="#25252b",foreground="#f4f4f5",padding=7);st.map("TButton",background=[("active","#3a3034")]);st.configure("TCheckbutton",background="#101013",foreground="#f4f4f5");st.configure("TLabel",background="#101013",foreground="#f4f4f5")
@@ -223,7 +223,7 @@ class App:
         except tk.TclError:pass
         headings=ttk.Frame(header);headings.pack(side="left",fill="x",expand=True)
         ttk.Label(headings,text="ReDeck Legacy",font=("Segoe UI Semibold",23)).pack(anchor="w")
-        ttk.Label(headings,text="Windows companion · 4.3 TEST",foreground="#b2b1b9").pack(anchor="w")
+        ttk.Label(headings,text="Windows companion · 4.3.1 TEST",foreground="#b2b1b9").pack(anchor="w")
         self.status_label=ttk.Label(frame,textvariable=self.status_text,wraplength=420,font=("Segoe UI Semibold",13),foreground="#b2b1b9")
         self.status_label.pack(anchor="w",pady=(12,7))
         ttk.Checkbutton(frame,text="Automatic USB tunnel (after key pairing)",variable=self.auto).pack(anchor="w")
@@ -247,6 +247,7 @@ class App:
         ttk.Button(row,text="Edit shortcuts",command=self.edit_apps).pack(side="left",padx=5)
         ttk.Button(row,text="Measure RAM",command=self.measure_ram).pack(side="left",padx=5)
         ttk.Button(row,text="Pair iPod",command=self.show_pairing).pack(side="left",padx=5)
+        ttk.Button(frame,text="Reset app pairing…",command=self.reset_pairing).pack(anchor="w",pady=(6,0))
         row=ttk.Frame(frame);row.pack(fill="x",pady=12)
         ttk.Button(row,text="Start",command=self.start,style="Primary.TButton").pack(side="left",fill="x",expand=True,padx=(0,4))
         ttk.Button(row,text="Retry",command=lambda:self.supervisor.submit("retry")).pack(side="left",fill="x",expand=True,padx=4)
@@ -320,6 +321,13 @@ class App:
             try:pairing_request("cancel")
             except Exception:pass  # Code still expires server-side.
 
+    def reset_pairing(self):
+        if not messagebox.askyesno("Reset app pairing",
+                "Stop ReDeck and replace its control credential? All previously paired 4.3 iPods must pair again. Your USB SSH key, shortcuts, OBS settings and lyrics will stay unchanged.",
+                default="no"):
+            return
+        self.supervisor.submit("reset_pairing")
+
     def start(self):
         try:ensure_key()
         except Exception:
@@ -365,6 +373,11 @@ class App:
                 self.log(value)
             elif kind=="log":self.log(value)
             elif kind=="notice":last_notice=value
+            elif kind=="pair_reset":
+                if value:
+                    messagebox.showinfo("Pairing reset","Click Start, wait for USB, then use Pair iPod on Windows and the iPod. The old app credential is no longer valid.")
+                else:
+                    messagebox.showerror("Pairing reset failed","No successful reset was confirmed. Exit other ReDeck instances normally and retry. Do not delete key files manually.")
             elif kind=="closed":
                 if self.native:self.native.close()
                 self.root.destroy();return

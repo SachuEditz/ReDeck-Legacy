@@ -5,6 +5,7 @@ import re
 import secrets
 import threading
 import time
+import tempfile
 from pathlib import Path
 from pcdeck_paths import HOME
 
@@ -42,6 +43,26 @@ def ensure_key():
     except FileExistsError:
         return load_key()
     return key
+
+def rotate_key():
+    """Replace the API credential atomically; caller must stop its backend first."""
+    import win32crypt
+    KEY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    key = secrets.token_hex(16)
+    blob = win32crypt.CryptProtectData(key.encode("ascii"), "ReDeck 4.3 pairing", None, None, None, 1)
+    fd, path = tempfile.mkstemp(prefix=".redeck-key-", suffix=".dpapi", dir=KEY_FILE.parent)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(blob)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(path, KEY_FILE)
+    finally:
+        try:
+            os.unlink(path)
+        except FileNotFoundError:
+            pass
+
 
 def validate_transport(headers, port):
     """Return HTTP rejection status or 200. HTTP is restricted to loopback."""

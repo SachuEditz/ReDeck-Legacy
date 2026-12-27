@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from redeck_limits import BoundedConnections
 import json
 import os
 import re
@@ -214,7 +215,8 @@ class Bridge:
             return self.edit(q)
         raise ValueError("Unsupported Spotify endpoint")
 
-class Server(ThreadingHTTPServer):
+class Server(BoundedConnections, ThreadingHTTPServer):
+    max_connections = 8
     daemon_threads=True
     allow_reuse_address=False
     def server_bind(self):

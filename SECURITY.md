@@ -6,3 +6,9 @@ This mechanism assumes the already trusted SSH connection, PC and jailbroken iPo
 Public release still requires security review and validation of legacy SSH forwarding permissions, credential revocation, proper onboarding, connection/resource limits, authorization and error handling for all actions, private log review, dependency licensing and distribution rights. The standalone historical diagnostic modules are not the supported 4.3 runtime.
 
 Reference: NIST SP 800-63B https://pages.nist.gov/800-63-4/sp800-63b.html (general rationale for short-lived, limited-attempt one-time authentication secrets; no compliance claim).
+
+## 4.3.1 hardening preview
+
+The companion can explicitly reset the shared 4.3 application credential. It stops its own backend and tunnel, checks for occupied control/relay ports, and replaces the DPAPI blob atomically. It does not alter the separate SSH private key or other preferences. Previously paired native clients must obtain a fresh code after reset. There is no backup of the revoked API token, and rolling back the executable does not restore it. On Windows, DPAPI rotation and real-device persistence still require testing.
+
+The main API permits up to 16 active accepted connections; the Spotify bridge and SSH relay each permit 8. Excess accepted connections close without starting a worker. These bounds reduce worker growth, but are not a complete denial-of-service defense or a transport upgrade. Duplicate empty query arguments are now rejected, along with malformed query fields. Local HTTP and legacy SSH limitations remain. This is not a security certification.

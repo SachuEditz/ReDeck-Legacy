@@ -4,7 +4,7 @@
 
 **Give an old iPod a useful second life.** ReDeck Legacy is a wired Windows control panel and offline desk clock created for the fourth-generation iPod touch.
 
-**4.3 private project milestone — owner-tested, not a public release.** The companion and native application are implemented, the owner built and installed both, and the Windows installer was compiled and tested on the existing paired PC. This is a source snapshot; no private credentials, SDKs, executables, installed streaming extensions, or copyrighted lyrics are included.
+**4.3.1 private Windows test update — not a public release.** The unchanged 4.3 native app and prior Windows version are owner-tested. This update is source-tested, with packaged Windows and device regression pending. The companion and native application are implemented, the owner built and installed both, and the Windows installer was compiled and tested on the existing paired PC. This is a source snapshot; no private credentials, SDKs, executables, installed streaming extensions, or copyrighted lyrics are included.
 
 ## Features
 
@@ -29,6 +29,7 @@ No claim of compatibility with other devices or a fresh Windows profile. Interne
 
 ## Start here
 
+- [4.3.1 update and rollback checklist](docs/UPDATE_431.md)
 - [Quick start for a previously paired machine](docs/QUICK_START.md)
 - [First-time setup requirements and diagnostics](docs/FIRST_TIME_SETUP.md)
 - [Build from source](docs/BUILD.md)
