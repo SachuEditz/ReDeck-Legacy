@@ -3,8 +3,8 @@
 [Setup]
 AppId={{A1CE9B28-79CB-4D53-85D1-CA9FC12D30A7}
 AppName=ReDeck Legacy 4.3
-AppVersion=4.3.1
-VersionInfoVersion=4.3.1.0
+AppVersion=4.3.2
+VersionInfoVersion=4.3.2.0
 DefaultDirName={localappdata}\Programs\ReDeck Legacy 4.3
 DefaultGroupName=ReDeck Legacy 4.3
 DisableDirPage=yes
@@ -18,7 +18,7 @@ SetupIconFile=redeck.ico
 WizardStyle=modern
 InfoBeforeFile=INSTALL-NOTES.txt
 OutputDir=out
-OutputBaseFilename=ReDeckLegacy431-Setup-test
+OutputBaseFilename=ReDeckLegacy432-Setup-test
 Compression=lzma2
 SolidCompression=yes
 

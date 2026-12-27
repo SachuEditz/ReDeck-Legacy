@@ -1,26 +1,22 @@
-# 4.3 owner-tested milestone — 21 December 2026
+# Maintainer test record — 2026-12-27
 
-## Recorded verification
+## 4.3.2 owner-tested Windows candidate
 
-- 4.2 regression: owner confirmed mixer, microphone, Apple Music/Spotify, OBS, launcher/tasks, hybrid GPU stats, clock, UI orientation and Windows notifications. Aurora demo confirmed; matching real-song lyrics were not verified in that regression.
-- 4.3: 62 Python unit tests passed in the review environment, including one-time pairing, expiry, attempt limit, concurrent claims, and control rejection. Windows build completed and native armv7 build/IPA packaging succeeded. Owner confirmed six-digit pairing and later USB reconnection; whether the latter required manual Retry was not reported.
-- Windows installer: seven staging tests passed in the review environment. Owner compiled and installed the Setup EXE and reported successful connection after installation, then confirmed the requested uninstall/reinstall check. This was an existing paired PC, not a clean machine.
-- Artifact size as reported: Setup EXE 28,480,509 bytes; SHA256 b66a586d9c2b1d9b7d5d926646dd77095136907e299901bcf80174fb7012dc2b. IPA reported five package files including the 493,952-byte armv7 executable. No independent copy of those compiled binaries is present in this source snapshot.
-- The installer is unsigned. No public publication or license decision.
+- Clean project virtual environment: Python 3.14.10, dependency check passed, obsws-python absent.
+- Source tests: 81 discovered, 80 passed, one skipped due to Windows symlink permission. Earlier independent Linux source run: all 81 passed; seven installer staging tests passed on Linux.
+- Portable Windows build: completed on the maintainer's Windows 11 laptop.
+- All 13 owner-reported live checks passed: version display, automatic USB, existing pairing, OBS connection, scenes, microphone, sources, hotkeys, local recording start/stop, OBS reconnect, volume, music and USB reconnect.
+- All nine owner-reported installed checks passed: installation, version, pairing, USB, OBS, music/audio, reconnect, desktop shortcut and startup if enabled.
+- The owner supplied archive module and bundle file inventories: no obsws_python entries found, new redeck_obs_ws and websocket modules present.
+- Private unsigned setup size 19,564,840 bytes; reported SHA256 812e6c61315a1981055c3e4c5ada41e1edd6deba73d9da47f6a324e290a379dc. Not included; no independent binary hash verification.
+- Native client unchanged from tested 4.3. Existing 4.3.1 credential rotation and re-pairing were reported working.
 
-## Release blockers
+## Not independently verified or not tested
 
-- [ ] Run full 4.3 feature regression including persistence after reboot, optional startup and stop/reconnect without manual retry.
-- [ ] Test first-time setup on a clean Windows profile/machine and unpaired owned device. Confirm compatible Apple drivers, SSH identity and key setup. Test no-Spotify/no-OBS scenarios.
-- [ ] Complete an independent security review of pairing/authentication, credential revocation, transport and SSH forwarding scope, request validation and resource limits.
-- [ ] Measure packaged companion CPU/RAM while idle and gaming.
-- [ ] Verify licenses and distribution notices for code, assets, bundled dependencies and installer tooling. Do not ship Apple SDKs or private user data.
-- [ ] Confirm name clearance; no trademark conclusion.
-- [ ] Choose the project license or keep it private. No license file is provided.
-- [ ] Decide whether to publish an explicitly labeled public beta.
+- Fresh Windows machine and unpaired-device setup; drivers, onboarding and toolchain versions outside maintainer environment.
+- Independent security audit and full negative/integration test coverage. Historical standalone backend entry points are unsupported.
+- Runtime resource use of 4.3.2 (installer size is not RAM usage).
+- Full binary redistribution compliance, executable signing, and name/trademark clearance.
+- Automatic lyrics retrieval is not a feature; matching locally provided lyrics required.
 
-Owner-tested personal use can continue. Public release remains a separate decision.
-
-## 4.3.1 test update — 22 December 2026
-
-The 4.3 milestone above is historical. Source checks for the new update: 69 Windows-side unit tests and seven synthetic installer tests passed in the review environment. Windows platform APIs in new rotation tests are mocked. Added connection worker limits, stricter query parsing, local app credential reset, optional OBS default-off for new profiles, restored installer tests and dependency inventory helper. No changes to the native app. Clean Windows installation, actual DPAPI behavior, reconnect and complete licensing review remain outstanding. See UPDATE_431.md.
+The MIT license covers original code, documentation and artwork under the owner's confirmed rights. The current archive is a source-only candidate. See PUBLICATION_CHECKLIST.md before sharing and THIRD_PARTY_NOTICES.md for the distinct binary-distribution gate.

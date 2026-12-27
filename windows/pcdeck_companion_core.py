@@ -14,7 +14,7 @@ from redeck_auth import load_key, rotate_key
 
 PORTS=(2222,18780)  # 18781 is optional; bridge handles its own bind failure
 PREFIX="@@PCDECK@@"
-VERSION="4.3.1-companion"
+VERSION="4.3.2-companion"
 
 def notice(path,q,result):
     """Report only acknowledged, read-back changes (no extra control writes)."""

@@ -50,8 +50,8 @@ class ObsDeck:
             raise ObsValidationError("OBS integration disabled")
         factory = self.factory
         if factory is None:
-            from obsws_python import ReqClient
-            factory = ReqClient
+            from redeck_obs_ws import LocalObsClient
+            factory = LocalObsClient
         self.client = factory(host=self.host, port=self.port, password=self.password, timeout=3)
         version = self.client.send("GetVersion", raw=True)
         self.requests = set(version["availableRequests"])

@@ -1,4 +1,4 @@
-ReDeck Legacy 4.3.1 - private installer test
+ReDeck Legacy 4.3.2 - private installer test
 
 This installer copies the verified Windows companion and its _internal dependencies to your own Windows account. It does not install Apple USB drivers, SSH, the native iPod app, OBS or Spotify, and it does not access your private pairing keys or settings.
 
@@ -18,4 +18,4 @@ Uninstall from Windows Settings or the Start menu uninstall entry. The installer
 
 The native iPod application and first-time USB/SSH onboarding are not included in this Windows installer. Distribution, dependency rights and security review remain pending.
 
-4.3.1 updates the existing 4.3 installation in place. Keep the 4.3 installer and portable backup; test the new portable bundle first. Reset app pairing is optional and invalidates the previous app credential. Re-pair before using the iPod again; no SSH-key change is required.
+4.3.2 updates the existing 4.3 installation in place. Keep the 4.3 installer and portable backup; test the new portable bundle first. Reset app pairing is optional and invalidates the previous app credential. Re-pair before using the iPod again; no SSH-key change is required.

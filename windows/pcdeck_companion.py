@@ -223,7 +223,7 @@ class App:
         except tk.TclError:pass
         headings=ttk.Frame(header);headings.pack(side="left",fill="x",expand=True)
         ttk.Label(headings,text="ReDeck Legacy",font=("Segoe UI Semibold",23)).pack(anchor="w")
-        ttk.Label(headings,text="Windows companion · 4.3.1 TEST",foreground="#b2b1b9").pack(anchor="w")
+        ttk.Label(headings,text="Windows companion · 4.3.2 TEST",foreground="#b2b1b9").pack(anchor="w")
         self.status_label=ttk.Label(frame,textvariable=self.status_text,wraplength=420,font=("Segoe UI Semibold",13),foreground="#b2b1b9")
         self.status_label.pack(anchor="w",pady=(12,7))
         ttk.Checkbutton(frame,text="Automatic USB tunnel (after key pairing)",variable=self.auto).pack(anchor="w")

@@ -1,51 +1,65 @@
 # ReDeck Legacy
 
-<img src="artwork/ReDeck_Transparent.png" alt="ReDeck Legacy brand mark" width="140">
+<img src="artwork/ReDeck_Transparent.png" width="140" alt="ReDeck Legacy logo">
 
-**Give an old iPod a useful second life.** ReDeck Legacy is a wired Windows control panel and offline desk clock created for the fourth-generation iPod touch.
+**Give an old iPod a useful second life.**
 
-**4.3.1 private Windows test update — not a public release.** The unchanged 4.3 native app and prior Windows version are owner-tested. This update is source-tested, with packaged Windows and device regression pending. The companion and native application are implemented, the owner built and installed both, and the Windows installer was compiled and tested on the existing paired PC. This is a source snapshot; no private credentials, SDKs, executables, installed streaming extensions, or copyrighted lyrics are included.
+A wired Windows control deck and offline desk clock for the fourth-generation iPod touch. ReDeck Legacy is an independent hobby project by SachuEditz.
 
-## Features
+**Version 4.3.2 beta · Source-only release candidate · MIT**
 
-- USB connection with secure six-digit initial pairing and remembered credential.
-- Master and per-app audio mixing, microphone, display brightness and supported media controls.
-- Apple Music and Spotify playback, application-dependent advanced controls and queue features.
-- OBS control, application launcher, task manager and PC performance dashboard with NVIDIA/AMD GPU monitoring.
-- Offline 12-hour full-screen clock with multiple themes and fonts.
-- Aurora animated timed-lyrics display for matching locally supplied LRC files. No automatic lyrics retrieval.
-- Windows companion, system tray, notifications, automatic reconnect and locally built per-user installer.
+The Windows companion and iPod app were built and tested together by the maintainer. This is an early development release for experienced users, not a verified turnkey installation. No Windows EXE, installer, IPA, Apple SDK, private configuration, or music files are included. A public binary release is not yet cleared.
 
-## Compatibility
+## What it does
 
-| Component | Verified configuration |
+- USB-connected PC controls through an existing authenticated local SSH tunnel, plus six-digit app pairing.
+- Master and per-app audio mixer, microphone and brightness controls.
+- Now playing, artwork and application-dependent playback and queue controls for Apple Music and Spotify.
+- OBS Studio scene switching, audio, sources, hotkeys, recording and output controls.
+- Windows application shortcuts, window management and PC performance monitoring, including AMD and NVIDIA GPUs.
+- Animated Aurora lyrics for matching local LRC files supplied by the user; no lyrics retrieval.
+- Offline 12-hour desk clock, themes and fonts, portrait and landscape layouts.
+- Windows tray companion, notifications and automatic USB reconnection.
+
+## Supported test configuration
+
+| Component | Maintainer-tested configuration |
 |---|---|
-| Device | iPod touch 4, iOS 6.1.6, armv7, already configured for native app installation and SSH |
-| Host | Windows 11, existing compatible Apple USB support and Windows OpenSSH client |
-| Development | Python 3.14, PyInstaller, Inno Setup; Ubuntu VM with Theos and iPhoneOS 9.2 SDK |
-| Connectivity | USB, local loopback HTTP through an existing authenticated SSH tunnel; offline clock does not require PC |
+| iPod | iPod touch 4, iOS 6.1.6, armv7; existing authorized native app installation and SSH setup |
+| Windows | Windows 11, Python 3.14.10, compatible Apple USB support and Windows OpenSSH client |
+| Native build | Theos with iPhoneOS 9.2 SDK in Ubuntu; minimum deployment iOS 6.1 |
+| Connection | Local loopback HTTP over an authenticated USB SSH tunnel; no LAN exposure |
+| OBS | OBS Studio WebSocket v5, optional local integration |
 
-No claim of compatibility with other devices or a fresh Windows profile. Internet-dependent media streaming remains dependent on the music service. The application is not affiliated with Apple, Spotify, OBS or Lenovo.
+Other devices, clean machines and fresh-device onboarding are not verified. Streaming services may still need their own internet connection and account.
 
-## Start here
+## Get started
 
-- [4.3.1 update and rollback checklist](docs/UPDATE_431.md)
-- [Quick start for a previously paired machine](docs/QUICK_START.md)
-- [First-time setup requirements and diagnostics](docs/FIRST_TIME_SETUP.md)
-- [Build from source](docs/BUILD.md)
-- [Installer builder](installer/README.md)
-- [Verified milestone and release checklist](docs/REVIEW.md)
-- [Security boundaries and limitations](SECURITY.md)
+1. Read [first-time setup and prerequisites](docs/FIRST_TIME_SETUP.md) and [security limitations](SECURITY.md).
+2. Follow [build from source](docs/BUILD.md) for the Windows companion and the separate native client.
+3. See [quick start for an already paired setup](docs/QUICK_START.md) and the [4.3.2 update/rollback guide](docs/UPDATE_432.md).
+4. The [local installer builder](installer/README.md) is provided for development testing, not a downloadable public installer.
 
-## Repository structure
+Do not run historical backend files as standalone services: they are retained as implementation dependencies and diagnostics, not supported entry points. Use the documented companion only.
 
-- `ios/`: Objective-C app, app-specific signing entitlement, Theos build and IPA packaging.
-- `windows/`: Python companion, backend, USB relay, optional Spotify bridge template, tests and dependencies.
-- `installer/`: per-user Inno Setup script, builder and staging tests.
-- `artwork/`: original project branding.
-- `tools/`: local private build collection script; never uploads anything.
-- `docs/`: installation and development notes.
+## Project layout
 
-## Release policy
+| Directory | Purpose |
+|---|---|
+| `ios/` | Native Objective-C application |
+| `windows/` | Companion, USB relay, PC controls, integration adapters and tests |
+| `installer/` | Local Inno Setup builder and tests |
+| `artwork/` | Original ReDeck branding |
+| `docs/` | Setup, development, release and dependency information |
+| `third_party/` | Collected license reference texts, not dependency binaries |
+| `tools/` | Local development and review helpers |
 
-The owner has not chosen a license or authorized public distribution. Keep this source and local binaries private. Before publication, complete the remaining security and clean-device setup checks, verify distribution rights and decide on a software license.
+## Status and contributions
+
+Read the [changelog](CHANGELOG.md), [test record](docs/REVIEW.md), and [contributing guide](CONTRIBUTING.md). Bugs are welcome once the repository is public; do not post credentials, private keys, pairing codes, personal logs or media. For security concerns follow [SECURITY.md](SECURITY.md).
+
+The code remains experimental. Use only on devices and computers you own or are authorized to control. The legacy transport requires special care. Keep it local; never expose control endpoints to the LAN or internet.
+
+## License
+
+Original ReDeck source, documentation and project artwork are licensed under [MIT](LICENSE), copyright 2026 SachuEditz. Third-party material retains its own terms; see [third-party notices](THIRD_PARTY_NOTICES.md). No third-party trademarks, SDKs, apps, service access or music rights are granted. ReDeck is not affiliated with Apple, Spotify, OBS, Microsoft or hardware vendors.

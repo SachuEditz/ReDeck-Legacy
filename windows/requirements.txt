@@ -5,7 +5,7 @@ comtypes
 psutil
 pywin32
 pywinauto
-obsws-python
+websocket-client
 nvidia-ml-py
 winrt-Windows.Media.Control
 winrt-Windows.Storage.Streams

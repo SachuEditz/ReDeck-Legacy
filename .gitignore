@@ -46,3 +46,8 @@ Thumbs.db
 **/installer-builds/
 **/Private-builds/
 *.sha256
+
+# Local audit reports (not source)
+**/ReDeck432-Modules.txt
+**/ReDeck432-Bundle.txt
+**/repository-audit.txt

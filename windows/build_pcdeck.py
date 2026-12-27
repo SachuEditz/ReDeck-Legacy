@@ -15,7 +15,7 @@ HERE=Path(__file__).resolve().parent
 MODULES=("pc_deck3.py","pc_deck_usb_test.py","pc_deck32.py","pc_deck33.py","pc_deck343.py",
          "pc_deck344.py","pcdeck_obs.py","pcdeck_tasks.py","pcdeck_apps361.py",
          "pcdeck_stats.py","pcdeck_stats371.py","pcdeck_lyrics.py")
-NEW=("pcdeck_companion.py","pcdeck_companion_core.py","pc_deck400.py","pcdeck_paths.py","redeck_auth.py","redeck_limits.py")
+NEW=("pcdeck_companion.py","pcdeck_companion_core.py","pc_deck400.py","pcdeck_paths.py","redeck_auth.py","redeck_limits.py","redeck_obs_ws.py")
 GUARD="if __name__ == '__main__' and sys.argv[1:] == ['--uia-worker']:"
 OLD="[sys.executable, '-u', str(Path(__file__).resolve()), '--uia-worker']"
 FROZEN="([sys.executable, '--uia-worker'] if getattr(sys, 'frozen', False) else "+OLD+")"
@@ -74,9 +74,9 @@ def main():
     if os.name!="nt":raise SystemExit("Run on Windows, not Ubuntu.")
     project=args.project.resolve()
     if not project.is_dir():raise SystemExit("Project folder not found")
-    for dep in ("PyInstaller","PIL","psutil","win32job"):
+    for dep in ("PyInstaller","PIL","psutil","win32job","websocket"):
         if importlib.util.find_spec(dep) is None:raise SystemExit("Missing module "+dep+"; install it using your Windows Python.")
-    buildroot=project/"ReDeck431-builds"/datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    buildroot=project/"ReDeck432-builds"/datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     buildroot.mkdir(parents=True)
     try:
         with tempfile.TemporaryDirectory(prefix="redeck41-") as tmp:
@@ -90,7 +90,7 @@ def main():
                  "--add-data",str(stage/"redeck.ico")+";.","--add-data",str(stage/"redeck_tray.ico")+";.","--add-data",str(stage/"redeck_mark.png")+";.","--paths",str(stage),
                  "--distpath",str(buildroot),"--workpath",str(tmp/"work"),"--specpath",str(tmp),
                  "--collect-all","winrt","--collect-submodules","pycaw","--collect-submodules","comtypes",
-                 "--collect-submodules","pywinauto","--collect-submodules","obsws_python",
+                 "--collect-submodules","pywinauto","--exclude-module","obsws_python",
                  "--exclude-module","comtypes.test"]
             for n in ("win32api","win32gui","win32crypt","win32job","win32con","pythoncom","win32com.client",
                       "pynvml","winrt.windows.media.control","winrt.windows.storage.streams","winrt.windows.media",

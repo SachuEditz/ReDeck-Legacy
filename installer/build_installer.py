@@ -12,7 +12,7 @@ from datetime import datetime
 
 HERE=Path(__file__).resolve().parent
 EXE="ReDeckLegacy43.exe"
-OUTPUT="ReDeckLegacy431-Setup-test.exe"
+OUTPUT="ReDeckLegacy432-Setup-test.exe"
 
 def validate_bundle(bundle: Path):
     """Refuse input outside the intended portable layout or private data."""
