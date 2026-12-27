@@ -1,0 +1,14 @@
+comtypes==1.5.0
+nvidia-ml-py==13.620.70
+obsws-python==1.8.1
+Pillow==13.0.0
+psutil==7.2.2
+pycaw==20260927
+PyInstaller==6.22.3
+pywin32==312
+pywinauto==0.6.9
+winrt-Windows.Foundation==4!10.0.28000.3231
+winrt-Windows.Foundation.Collections==4!10.0.28000.3231
+winrt-Windows.Media==4!10.0.28000.3231
+winrt-Windows.Media.Control==4!10.0.28000.2957
+winrt-Windows.Storage.Streams==4!10.0.28000.3231
